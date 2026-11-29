@@ -1,0 +1,42 @@
+digraph G {
+  graph [fontname="Noto Sans CJK KR", rankdir=LR, nodesep=0.25, ranksep=0.6, pad=0.25, dpi=200, newrank=true, bgcolor="white"];
+  node [fontname="Noto Sans CJK KR", margin="0.08,0.04"];
+  edge [fontname="Noto Sans CJK KR", fontsize=15, arrowsize=0.8];
+  subgraph cluster_0 {
+    label=<<B>(root)</B>>; labeljust=l; fontsize=20; style="rounded,filled"; fillcolor="#F1F3F4"; color="#DADCE0";
+    "Life" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>Life</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«main»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+  }
+  subgraph cluster_4 {
+    label=<<B>ui</B>>; labeljust=l; fontsize=20; style="rounded,filled"; fillcolor="#F1F3F4"; color="#DADCE0";
+    "LifeFrame" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>LifeFrame</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«JFrame»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "GameMode" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>GameMode</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«interface · Strategy»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "ModeSwitch" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>ModeSwitch</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "ClassicMode" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>ClassicMode</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«GameMode · 원본 Life»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "SinglePlayerMode" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>SinglePlayerMode</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«GameMode»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+  }
+  subgraph cluster_ext_0 {
+    label=<<FONT COLOR="#80868B">application (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "Clock" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">Clock</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+    "GameController" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">GameController</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  subgraph cluster_ext_1 {
+    label=<<FONT COLOR="#80868B">twoplayer.ui (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "TwoPlayerMode" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">TwoPlayerMode</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  subgraph cluster_ext_2 {
+    label=<<FONT COLOR="#80868B">ui (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "BoardPanel" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">BoardPanel</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+    "GameMenu" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">GameMenu</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  "Life" -> "LifeFrame" [arrowhead=vee, color="#5F6368"];
+  "LifeFrame" -> "BoardPanel" [arrowhead=vee, color="#5F6368", constraint=true];
+  "LifeFrame" -> "GameMenu" [arrowhead=vee, color="#5F6368", constraint=true];
+  "LifeFrame" -> "ModeSwitch" [arrowhead=vee, color="#5F6368"];
+  "ModeSwitch" -> "GameMode" [arrowhead=vee, color="#5F6368", label="지금 모드 tick"];
+  "ModeSwitch" -> "Clock" [arrowhead=vee, color="#5F6368", constraint=true, label="리스너 1개"];
+  "ClassicMode" -> "GameMode" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "ClassicMode" -> "GameController" [arrowhead=vee, color="#5F6368", constraint=true];
+  "TwoPlayerMode" -> "GameMode" [arrowhead=onormal, style=dashed, color="#5F6368", constraint=true];
+  "SinglePlayerMode" -> "GameMode" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "SinglePlayerMode" -> "GameController" [arrowhead=vee, color="#5F6368", constraint=true, label="CancerGame 있음"];
+}

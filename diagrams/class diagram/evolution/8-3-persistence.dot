@@ -1,0 +1,23 @@
+digraph G {
+  graph [fontname="Noto Sans CJK KR", rankdir=TB, nodesep=0.25, ranksep=0.6, pad=0.25, dpi=200, newrank=true, bgcolor="white"];
+  node [fontname="Noto Sans CJK KR", margin="0.08,0.04"];
+  edge [fontname="Noto Sans CJK KR", fontsize=15, arrowsize=0.8];
+  subgraph cluster_3 {
+    label=<<B>persistence</B>>; labeljust=l; fontsize=20; style="rounded,filled"; fillcolor="#F1F3F4"; color="#DADCE0";
+    "BoardFileStore" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>BoardFileStore</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Facade · 원자적 교체»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "LegacyLifeCodec" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>LegacyLifeCodec</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«PatternCodec 구현»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "PatternCodec" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>PatternCodec</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«interface · Strategy»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "PatternData" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>PatternData</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«record»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "PresetCatalog" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>PresetCatalog</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Preset»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "PatternPreset" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>PatternPreset</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«record · Preset»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+  }
+  subgraph cluster_ext_0 {
+    label=<<FONT COLOR="#80868B">model (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "BoardSnapshot" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">BoardSnapshot</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  "BoardFileStore" -> "PatternCodec" [arrowhead=vee, color="#5F6368"];
+  "LegacyLifeCodec" -> "PatternCodec" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "LegacyLifeCodec" -> "PatternData" [arrowhead=vee, color="#5F6368"];
+  "BoardFileStore" -> "BoardSnapshot" [arrowhead=vee, color="#5F6368", constraint=true, label="read·writeSnapshot"];
+  "PresetCatalog" -> "PatternPreset" [arrowhead=vee, color="#5F6368"];
+}

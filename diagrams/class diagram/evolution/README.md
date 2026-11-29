@@ -17,10 +17,28 @@
 | `6-refactor-d.png` | Refactor D (ui) 후 | 재구성 | ui |
 | `7-final.png` | 최종 패키지 구조 | main `73a1b8c` | 없음 (패키지별 클래스 목록) |
 | `7-final-full.png` | 최종 전체 클래스 다이어그램 | main `73a1b8c` | 전체 |
+| `8-1-model.png` ~ `8-6-twoplayer.png` | 최종 전체도를 영역별로 확대 | main `73a1b8c` | 아래 "영역별 확대" |
 
 - **재구성:** 2~6단계는 설명 순서(기능 확장 → A → B → C → D)에 맞춘 논리적 재구성입니다. 실제 main 병합 순서는 도메인 분리 → A·B → 1인용 → 2인용 → C·D → 클래식 복원으로 섞여 있어서, 이 그림과 일치하는 커밋은 없습니다.
 - **펼친 패키지:** 각 단계에서 바뀐 패키지만 클래스와 관계를 그렸습니다. 나머지 패키지는 클래스 이름 목록으로 접었습니다.
 - **생략:** 주요 클래스만 그렸습니다. `PersistenceMapper`와 값 타입 일부는 빠져 있습니다.
+
+## 영역별 확대 (8-1 ~ 8-6)
+
+`7-final-full.png`는 클래스가 많아 슬라이드에서 글자가 읽히지 않아서, 같은 데이터(`gen.py`의 최종 단계)를 영역별로 나눠 그렸습니다.
+
+| 파일 | 영역 |
+| --- | --- |
+| `8-1-model.png` | model |
+| `8-2-application.png` | application |
+| `8-3-persistence.png` | persistence |
+| `8-4-ui-screen.png` | ui 중 화면·메뉴·대화상자 (LifeFrame, BoardPanel, BoardRenderer, GridCoordinateMapper, GameMenu, FileDialogs, UserDialogs, SwingUserDialogs, GameResultAnnouncer, PresetPlacement) |
+| `8-5-ui-mode.png` | 모드 전환 (Life, LifeFrame, ModeSwitch, GameMode, ClassicMode, SinglePlayerMode) |
+| `8-6-twoplayer.png` | twoplayer, twoplayer.ui |
+
+- 실선 상자는 그 영역의 클래스, 회색 점선 상자는 관련된 다른 패키지의 클래스입니다.
+- 점선 상자로 넣는 것은 이 영역이 쓰는 클래스와, 이 영역의 인터페이스를 구현하는 바깥 클래스뿐입니다. 바깥에서 이 영역을 쓰는 관계는 그쪽 영역의 그림에 있습니다.
+- 상태 색(초록·주황)은 쓰지 않습니다.
 
 ## 범례
 
@@ -36,11 +54,12 @@
 
 ## 다시 그리기
 
-AGENTS.md 2-5는 PlantUML 원본을 권하지만, 이 그림들은 Graphviz로 그렸습니다. 원본은 `.dot` 파일이고, `.dot`과 `.png`는 모두 `gen.py`가 만듭니다.
+AGENTS.md 2-5는 PlantUML 원본을 권하지만, 이 그림들은 Graphviz로 그렸습니다. 원본은 `.dot` 파일이고, `.dot`과 `.png`는 `gen.py`(0~7)와 `detail.py`(8-1~8-6)가 만듭니다.
 
 ```
 cd "diagrams/class diagram/evolution"
 python3 gen.py
+python3 detail.py
 ```
 
 - 필요한 것: Python 3, Graphviz(`dot`), 글꼴 Noto Sans CJK KR

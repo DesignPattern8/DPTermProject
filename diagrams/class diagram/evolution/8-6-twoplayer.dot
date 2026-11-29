@@ -1,0 +1,53 @@
+digraph G {
+  graph [fontname="Noto Sans CJK KR", rankdir=LR, nodesep=0.25, ranksep=0.6, pad=0.25, dpi=200, newrank=true, bgcolor="white"];
+  node [fontname="Noto Sans CJK KR", margin="0.08,0.04"];
+  edge [fontname="Noto Sans CJK KR", fontsize=15, arrowsize=0.8];
+  subgraph cluster_5 {
+    label=<<B>twoplayer</B>>; labeljust=l; fontsize=20; style="rounded,filled"; fillcolor="#F1F3F4"; color="#DADCE0";
+    "TwoPlayerSession" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>TwoPlayerSession</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Facade · Subject»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "TwoPlayerGame" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>TwoPlayerGame</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«State Context»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "Phase" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>Phase</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«interface · State»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "PlacingPhase" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>PlacingPhase</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«abstract»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "InitialPlacementPhase" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>InitialPlacementPhase</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "InterventionPhase" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>InterventionPhase</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "SimulationPhase" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>SimulationPhase</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "GameOverPhase" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>GameOverPhase</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "GameJudge" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>GameJudge</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "TwoPlayerBoard" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>TwoPlayerBoard</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«interface»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "NeighborhoodTwoPlayerBoard" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>NeighborhoodTwoPlayerBoard</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "TwoPlayerResident" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>TwoPlayerResident</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Leaf · Prototype»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+  }
+  subgraph cluster_6 {
+    label=<<B>twoplayer.ui</B>>; labeljust=l; fontsize=20; style="rounded,filled"; fillcolor="#F1F3F4"; color="#DADCE0";
+    "TwoPlayerMode" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>TwoPlayerMode</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«GameMode»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "TwoPlayerPanel" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>TwoPlayerPanel</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Observer»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "TwoPlayerRenderer" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>TwoPlayerRenderer</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+  }
+  subgraph cluster_ext_0 {
+    label=<<FONT COLOR="#80868B">model (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "Cell" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">Cell</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+    "Neighborhood" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">Neighborhood</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  subgraph cluster_ext_1 {
+    label=<<FONT COLOR="#80868B">ui (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "GameMode" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">GameMode</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  "TwoPlayerMode" -> "GameMode" [arrowhead=onormal, style=dashed, color="#5F6368", constraint=true];
+  "TwoPlayerMode" -> "TwoPlayerSession" [arrowhead=vee, color="#5F6368"];
+  "TwoPlayerMode" -> "TwoPlayerPanel" [arrowhead=vee, color="#5F6368"];
+  "TwoPlayerPanel" -> "TwoPlayerSession" [arrowhead=vee, color="#5F6368", label="click·listener"];
+  "TwoPlayerPanel" -> "TwoPlayerRenderer" [arrowhead=vee, color="#5F6368", label="snapshot"];
+  "TwoPlayerSession" -> "TwoPlayerGame" [arrowhead=vee, color="#5F6368"];
+  "TwoPlayerSession" -> "NeighborhoodTwoPlayerBoard" [arrowhead=vee, color="#5F6368"];
+  "TwoPlayerGame" -> "Phase" [arrowhead=vee, color="#5F6368", label="phase"];
+  "TwoPlayerGame" -> "TwoPlayerBoard" [arrowhead=vee, color="#5F6368"];
+  "PlacingPhase" -> "Phase" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "SimulationPhase" -> "Phase" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "GameOverPhase" -> "Phase" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "InitialPlacementPhase" -> "PlacingPhase" [arrowhead=onormal, color="#5F6368"];
+  "InterventionPhase" -> "PlacingPhase" [arrowhead=onormal, color="#5F6368"];
+  "SimulationPhase" -> "GameJudge" [arrowhead=vee, color="#5F6368"];
+  "NeighborhoodTwoPlayerBoard" -> "TwoPlayerBoard" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "NeighborhoodTwoPlayerBoard" -> "Neighborhood" [arrowhead=vee, color="#5F6368", constraint=true, label="재사용"];
+  "TwoPlayerResident" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368", constraint=true];
+}

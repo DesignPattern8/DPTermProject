@@ -1,0 +1,50 @@
+digraph G {
+  graph [fontname="Noto Sans CJK KR", rankdir=LR, nodesep=0.25, ranksep=0.6, pad=0.25, dpi=200, newrank=true, bgcolor="white"];
+  node [fontname="Noto Sans CJK KR", margin="0.08,0.04"];
+  edge [fontname="Noto Sans CJK KR", fontsize=15, arrowsize=0.8];
+  subgraph cluster_4 {
+    label=<<B>ui</B>>; labeljust=l; fontsize=20; style="rounded,filled"; fillcolor="#F1F3F4"; color="#DADCE0";
+    "LifeFrame" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>LifeFrame</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«JFrame»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "BoardPanel" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>BoardPanel</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«JPanel»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "BoardRenderer" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>BoardRenderer</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "GridCoordinateMapper" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>GridCoordinateMapper</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "GameMenu" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>GameMenu</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "FileDialogs" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>FileDialogs</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "UserDialogs" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>UserDialogs</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«interface · Strategy»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "SwingUserDialogs" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>SwingUserDialogs</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "GameResultAnnouncer" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>GameResultAnnouncer</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Observer»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "PresetPlacement" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>PresetPlacement</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Preset»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+  }
+  subgraph cluster_ext_0 {
+    label=<<FONT COLOR="#80868B">application (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "Clock" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">Clock</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+    "GameController" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">GameController</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+    "GameListener" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">GameListener</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  subgraph cluster_ext_1 {
+    label=<<FONT COLOR="#80868B">model (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "Neighborhood" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">Neighborhood</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  subgraph cluster_ext_2 {
+    label=<<FONT COLOR="#80868B">ui (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "ModeSwitch" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">ModeSwitch</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  "LifeFrame" -> "BoardPanel" [arrowhead=vee, color="#5F6368"];
+  "LifeFrame" -> "GameMenu" [arrowhead=vee, color="#5F6368"];
+  "BoardPanel" -> "GameController" [arrowhead=vee, color="#5F6368", constraint=true, label="toggle"];
+  "BoardPanel" -> "BoardRenderer" [arrowhead=vee, color="#5F6368"];
+  "BoardPanel" -> "GridCoordinateMapper" [arrowhead=vee, color="#5F6368"];
+  "GameMenu" -> "GameController" [arrowhead=vee, color="#5F6368", constraint=true, label="clear·load·store"];
+  "GameMenu" -> "Clock" [arrowhead=vee, color="#5F6368", constraint=true, label="Go"];
+  "GameMenu" -> "FileDialogs" [arrowhead=vee, color="#5F6368"];
+  "BoardRenderer" -> "Neighborhood" [arrowhead=vee, color="#5F6368", constraint=true, label="instanceof"];
+  "LifeFrame" -> "ModeSwitch" [arrowhead=vee, color="#5F6368", constraint=true];
+  "BoardPanel" -> "GameListener" [arrowhead=onormal, style=dashed, color="#5F6368", constraint=true, label="다시 그리기"];
+  "SwingUserDialogs" -> "UserDialogs" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "GameMenu" -> "UserDialogs" [arrowhead=vee, color="#5F6368"];
+  "SwingUserDialogs" -> "FileDialogs" [arrowhead=vee, color="#5F6368"];
+  "GameResultAnnouncer" -> "GameListener" [arrowhead=onormal, style=dashed, color="#5F6368", constraint=true];
+  "GameResultAnnouncer" -> "UserDialogs" [arrowhead=vee, color="#5F6368"];
+  "BoardPanel" -> "PresetPlacement" [arrowhead=vee, color="#5F6368"];
+  "PresetPlacement" -> "GameController" [arrowhead=vee, color="#5F6368", constraint=true, label="applyPreset"];
+}

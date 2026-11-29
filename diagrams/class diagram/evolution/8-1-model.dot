@@ -1,0 +1,32 @@
+digraph G {
+  graph [fontname="Noto Sans CJK KR", rankdir=LR, nodesep=0.25, ranksep=0.6, pad=0.25, dpi=200, newrank=true, bgcolor="white"];
+  node [fontname="Noto Sans CJK KR", margin="0.08,0.04"];
+  edge [fontname="Noto Sans CJK KR", fontsize=15, arrowsize=0.8];
+  subgraph cluster_1 {
+    label=<<B>model</B>>; labeljust=l; fontsize=20; style="rounded,filled"; fillcolor="#F1F3F4"; color="#DADCE0";
+    "Cell" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>Cell</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«interface»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "Resident" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>Resident</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Leaf»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "Neighborhood" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>Neighborhood</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Composite»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "Direction" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>Direction</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "NeighborhoodState" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>NeighborhoodState</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Memento»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "Board" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>Board</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«interface · Facade»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "CompositeBoard" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>CompositeBoard</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Facade»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "CellPosition" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>CellPosition</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«record»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "BoardSnapshot" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>BoardSnapshot</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«record»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "CancerCell" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>CancerCell</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«interface»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+  }
+  subgraph cluster_ext_0 {
+    label=<<FONT COLOR="#80868B">twoplayer (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "TwoPlayerResident" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">TwoPlayerResident</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  "Neighborhood" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "Neighborhood" -> "Direction" [arrowhead=vee, color="#5F6368"];
+  "NeighborhoodState" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368", label="Memento"];
+  "TwoPlayerResident" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368", constraint=true];
+  "CompositeBoard" -> "Board" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "CompositeBoard" -> "Neighborhood" [arrowhead=vee, color="#5F6368", label="감쌈"];
+  "Board" -> "BoardSnapshot" [arrowhead=vee, color="#5F6368"];
+  "CancerCell" -> "Cell" [arrowhead=onormal, color="#5F6368"];
+  "Board" -> "CellPosition" [arrowhead=vee, color="#5F6368"];
+  "Resident" -> "CancerCell" [arrowhead=onormal, style=dashed, color="#5F6368"];
+}

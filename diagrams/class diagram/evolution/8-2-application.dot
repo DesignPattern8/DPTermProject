@@ -1,0 +1,41 @@
+digraph G {
+  graph [fontname="Noto Sans CJK KR", rankdir=LR, nodesep=0.25, ranksep=0.6, pad=0.25, dpi=200, newrank=true, bgcolor="white"];
+  node [fontname="Noto Sans CJK KR", margin="0.08,0.04"];
+  edge [fontname="Noto Sans CJK KR", fontsize=15, arrowsize=0.8];
+  subgraph cluster_2 {
+    label=<<B>application</B>>; labeljust=l; fontsize=20; style="rounded,filled"; fillcolor="#F1F3F4"; color="#DADCE0";
+    "Clock" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>Clock</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«생성자 주입»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "GameController" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>GameController</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«Facade»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "CancerGame" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>CancerGame</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "TickSource" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>TickSource</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«interface · Strategy»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "UtilTimerTickSource" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>UtilTimerTickSource</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "Speed" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>Speed</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«enum»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+    "GameListener" [label=<<TABLE BORDER="0" CELLPADDING="4"><TR><TD><FONT POINT-SIZE="18" COLOR="#202124"><B>GameListener</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#5F6368">«interface · Observer»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5F6368"];
+  }
+  subgraph cluster_ext_0 {
+    label=<<FONT COLOR="#80868B">model (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "Board" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">Board</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+    "Neighborhood" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">Neighborhood</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  subgraph cluster_ext_1 {
+    label=<<FONT COLOR="#80868B">persistence (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "BoardFileStore" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">BoardFileStore</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+    "PresetCatalog" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">PresetCatalog</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  subgraph cluster_ext_2 {
+    label=<<FONT COLOR="#80868B">ui (관련 클래스)</FONT>>; labeljust=l; fontsize=16; style="rounded,dashed"; color="#BDC1C6";
+    "BoardPanel" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">BoardPanel</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+    "GameResultAnnouncer" [label=<<FONT POINT-SIZE="17" COLOR="#5F6368">GameResultAnnouncer</FONT>>, shape=box, style="rounded,dashed", color="#9AA0A6"];
+  }
+  "GameController" -> "BoardFileStore" [arrowhead=vee, color="#5F6368", constraint=true];
+  "GameController" -> "CancerGame" [arrowhead=vee, color="#5F6368"];
+  "CancerGame" -> "Neighborhood" [arrowhead=vee, color="#5F6368", constraint=true, label="암세포 규칙"];
+  "Clock" -> "TickSource" [arrowhead=vee, color="#5F6368"];
+  "UtilTimerTickSource" -> "TickSource" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "Clock" -> "Speed" [arrowhead=vee, color="#5F6368"];
+  "GameController" -> "GameListener" [arrowhead=vee, color="#5F6368", label="알림"];
+  "BoardPanel" -> "GameListener" [arrowhead=onormal, style=dashed, color="#5F6368", constraint=true, label="다시 그리기"];
+  "GameController" -> "Board" [arrowhead=vee, color="#5F6368", constraint=true, label="synchronized"];
+  "GameResultAnnouncer" -> "GameListener" [arrowhead=onormal, style=dashed, color="#5F6368", constraint=true];
+  "GameController" -> "PresetCatalog" [arrowhead=vee, color="#5F6368", constraint=true];
+}
