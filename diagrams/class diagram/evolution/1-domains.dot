@@ -1,0 +1,55 @@
+digraph G {
+  graph [fontname="Noto Sans CJK KR", rankdir=LR, nodesep=0.22, ranksep=0.5, pad=0.15, dpi=220, newrank=true, bgcolor="transparent"];
+  node [fontname="Noto Sans CJK KR", fontsize=11, margin="0.06,0.03"];
+  edge [fontname="Noto Sans CJK KR", fontsize=9, arrowsize=0.7];
+  subgraph cluster_0 {
+    label=<<B>(root)</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "Life" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Life</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«main»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Universe" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#9E9E9E"><S><B>Universe</B></S></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«→ 4개 도메인으로 분리»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,dashed", fillcolor="#F2F2F2", color="#9E9E9E", penwidth=2];
+  }
+  subgraph cluster_1 {
+    label=<<B>model</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "Cell" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Cell</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFF4DB", color="#B7791F", penwidth=2];
+    "Resident" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Resident</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Leaf»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFF4DB", color="#B7791F", penwidth=2];
+    "Neighborhood" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Neighborhood</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Composite»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFF4DB", color="#B7791F", penwidth=2];
+    "Direction" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Direction</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "NeighborhoodState" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>NeighborhoodState</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Memento»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#E6F4EA", color="#2E7D32", penwidth=2];
+  }
+  subgraph cluster_2 {
+    label=<<B>application</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "Clock" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Clock</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Singleton»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFF4DB", color="#B7791F", penwidth=2];
+    "GameController" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GameController</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Facade»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#E6F4EA", color="#2E7D32", penwidth=2];
+  }
+  subgraph cluster_3 {
+    label=<<B>persistence</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "BoardFileStore" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>BoardFileStore</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«정적 함수»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#E6F4EA", color="#2E7D32", penwidth=2];
+    "LegacyLifeCodec" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>LegacyLifeCodec</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«정적 함수»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#E6F4EA", color="#2E7D32", penwidth=2];
+  }
+  subgraph cluster_4 {
+    label=<<B>ui</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "LifeFrame" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>LifeFrame</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«JFrame»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#E6F4EA", color="#2E7D32", penwidth=2];
+    "BoardPanel" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>BoardPanel</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«JPanel»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#E6F4EA", color="#2E7D32", penwidth=2];
+    "BoardRenderer" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>BoardRenderer</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#E6F4EA", color="#2E7D32", penwidth=2];
+    "GridCoordinateMapper" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GridCoordinateMapper</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#E6F4EA", color="#2E7D32", penwidth=2];
+    "GameMenu" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GameMenu</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#E6F4EA", color="#2E7D32", penwidth=2];
+    "FileDialogs" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>FileDialogs</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#E6F4EA", color="#2E7D32", penwidth=2];
+  }
+  "Life" -> "LifeFrame" [arrowhead=vee, color="#5F6368"];
+  "LifeFrame" -> "BoardPanel" [arrowhead=vee, color="#5F6368"];
+  "LifeFrame" -> "GameMenu" [arrowhead=vee, color="#5F6368"];
+  "BoardPanel" -> "GameController" [arrowhead=vee, color="#5F6368", label="toggle"];
+  "BoardPanel" -> "BoardRenderer" [arrowhead=vee, color="#5F6368"];
+  "BoardPanel" -> "GridCoordinateMapper" [arrowhead=vee, color="#5F6368"];
+  "GameMenu" -> "GameController" [arrowhead=vee, color="#5F6368", label="clear·load·store"];
+  "GameMenu" -> "Clock" [arrowhead=vee, color="#5F6368", label="Go"];
+  "GameMenu" -> "FileDialogs" [arrowhead=vee, color="#5F6368"];
+  "GameController" -> "Neighborhood" [arrowhead=vee, color="#5F6368", label="Cell 직접"];
+  "GameController" -> "BoardFileStore" [arrowhead=vee, color="#5F6368"];
+  "GameController" -> "LegacyLifeCodec" [arrowhead=vee, color="#5F6368"];
+  "LegacyLifeCodec" -> "NeighborhoodState" [arrowhead=vee, color="#5F6368"];
+  "BoardRenderer" -> "Neighborhood" [arrowhead=vee, color="#5F6368", label="instanceof"];
+  "Resident" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "Neighborhood" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "Neighborhood" -> "Direction" [arrowhead=vee, color="#5F6368"];
+  "NeighborhoodState" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368", label="Memento"];
+}

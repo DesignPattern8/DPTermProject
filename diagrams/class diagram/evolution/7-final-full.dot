@@ -1,0 +1,145 @@
+digraph G {
+  graph [fontname="Noto Sans CJK KR", rankdir=LR, nodesep=0.25, ranksep=0.55, pad=0.2, dpi=220, newrank=true, bgcolor="transparent"];
+  node [fontname="Noto Sans CJK KR", fontsize=11, margin="0.06,0.03"];
+  edge [fontname="Noto Sans CJK KR", fontsize=9, arrowsize=0.7];
+  subgraph cluster_0 {
+    label=<<B>(root)</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "Life" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Life</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«main»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+  }
+  subgraph cluster_1 {
+    label=<<B>model</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "Cell" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Cell</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Resident" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Resident</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Leaf»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Neighborhood" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Neighborhood</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Composite»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Direction" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Direction</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "NeighborhoodState" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>NeighborhoodState</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Memento»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Board" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Board</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface · Facade»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "CompositeBoard" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>CompositeBoard</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Facade»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "CellPosition" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>CellPosition</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«record»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "BoardSnapshot" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>BoardSnapshot</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«record»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "CancerCell" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>CancerCell</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+  }
+  subgraph cluster_2 {
+    label=<<B>application</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "Clock" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Clock</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«생성자 주입»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "GameController" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GameController</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Facade»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "CancerGame" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>CancerGame</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "TickSource" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>TickSource</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface · Strategy»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "UtilTimerTickSource" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>UtilTimerTickSource</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Speed" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Speed</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«enum»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "GameListener" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GameListener</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface · Observer»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+  }
+  subgraph cluster_3 {
+    label=<<B>persistence</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "BoardFileStore" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>BoardFileStore</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Facade · 원자적 교체»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "LegacyLifeCodec" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>LegacyLifeCodec</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«PatternCodec 구현»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "PatternCodec" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>PatternCodec</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface · Strategy»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "PatternData" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>PatternData</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«record»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "PresetCatalog" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>PresetCatalog</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Preset»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "PatternPreset" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>PatternPreset</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«record · Preset»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+  }
+  subgraph cluster_4 {
+    label=<<B>ui</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "LifeFrame" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>LifeFrame</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«JFrame»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "BoardPanel" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>BoardPanel</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«JPanel»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "BoardRenderer" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>BoardRenderer</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "GridCoordinateMapper" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GridCoordinateMapper</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "GameMenu" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GameMenu</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "FileDialogs" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>FileDialogs</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "GameMode" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GameMode</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface · Strategy»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "ModeSwitch" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>ModeSwitch</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "ClassicMode" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>ClassicMode</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«GameMode · 원본 Life»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "UserDialogs" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>UserDialogs</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface · Strategy»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "SwingUserDialogs" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>SwingUserDialogs</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "GameResultAnnouncer" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GameResultAnnouncer</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Observer»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "SinglePlayerMode" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>SinglePlayerMode</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«GameMode»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "PresetPlacement" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>PresetPlacement</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Preset»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+  }
+  subgraph cluster_5 {
+    label=<<B>twoplayer</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "TwoPlayerSession" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>TwoPlayerSession</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Facade · Subject»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "TwoPlayerGame" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>TwoPlayerGame</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«State Context»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Phase" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Phase</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface · State»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "PlacingPhase" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>PlacingPhase</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«abstract»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "InitialPlacementPhase" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>InitialPlacementPhase</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "InterventionPhase" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>InterventionPhase</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "SimulationPhase" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>SimulationPhase</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "GameOverPhase" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GameOverPhase</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "GameJudge" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>GameJudge</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "TwoPlayerBoard" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>TwoPlayerBoard</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "NeighborhoodTwoPlayerBoard" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>NeighborhoodTwoPlayerBoard</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "TwoPlayerResident" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>TwoPlayerResident</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Leaf · Prototype»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+  }
+  subgraph cluster_6 {
+    label=<<B>twoplayer.ui</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "TwoPlayerMode" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>TwoPlayerMode</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«GameMode»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "TwoPlayerPanel" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>TwoPlayerPanel</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Observer»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "TwoPlayerRenderer" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>TwoPlayerRenderer</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+  }
+  "Life" -> "LifeFrame" [arrowhead=vee, color="#5F6368"];
+  "LifeFrame" -> "BoardPanel" [arrowhead=vee, color="#5F6368"];
+  "LifeFrame" -> "GameMenu" [arrowhead=vee, color="#5F6368"];
+  "BoardPanel" -> "GameController" [arrowhead=vee, color="#5F6368", label="toggle"];
+  "BoardPanel" -> "BoardRenderer" [arrowhead=vee, color="#5F6368"];
+  "BoardPanel" -> "GridCoordinateMapper" [arrowhead=vee, color="#5F6368"];
+  "GameMenu" -> "GameController" [arrowhead=vee, color="#5F6368", label="clear·load·store"];
+  "GameMenu" -> "Clock" [arrowhead=vee, color="#5F6368", label="Go"];
+  "GameMenu" -> "FileDialogs" [arrowhead=vee, color="#5F6368"];
+  "GameController" -> "BoardFileStore" [arrowhead=vee, color="#5F6368"];
+  "BoardRenderer" -> "Neighborhood" [arrowhead=vee, color="#5F6368", label="instanceof"];
+  "Neighborhood" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "Neighborhood" -> "Direction" [arrowhead=vee, color="#5F6368"];
+  "NeighborhoodState" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368", label="Memento"];
+  "GameController" -> "CancerGame" [arrowhead=vee, color="#5F6368"];
+  "CancerGame" -> "Neighborhood" [arrowhead=vee, color="#5F6368", label="암세포 규칙"];
+  "LifeFrame" -> "ModeSwitch" [arrowhead=vee, color="#5F6368"];
+  "ModeSwitch" -> "GameMode" [arrowhead=vee, color="#5F6368", label="지금 모드 tick"];
+  "ModeSwitch" -> "Clock" [arrowhead=vee, color="#5F6368", label="리스너 1개"];
+  "ClassicMode" -> "GameMode" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "ClassicMode" -> "GameController" [arrowhead=vee, color="#5F6368"];
+  "TwoPlayerMode" -> "GameMode" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "TwoPlayerMode" -> "TwoPlayerSession" [arrowhead=vee, color="#5F6368"];
+  "TwoPlayerMode" -> "TwoPlayerPanel" [arrowhead=vee, color="#5F6368"];
+  "TwoPlayerPanel" -> "TwoPlayerSession" [arrowhead=vee, color="#5F6368", label="click·listener"];
+  "TwoPlayerPanel" -> "TwoPlayerRenderer" [arrowhead=vee, color="#5F6368", label="snapshot"];
+  "TwoPlayerSession" -> "TwoPlayerGame" [arrowhead=vee, color="#5F6368"];
+  "TwoPlayerSession" -> "NeighborhoodTwoPlayerBoard" [arrowhead=vee, color="#5F6368"];
+  "TwoPlayerGame" -> "Phase" [arrowhead=vee, color="#5F6368", label="phase"];
+  "TwoPlayerGame" -> "TwoPlayerBoard" [arrowhead=vee, color="#5F6368"];
+  "PlacingPhase" -> "Phase" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "SimulationPhase" -> "Phase" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "GameOverPhase" -> "Phase" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "InitialPlacementPhase" -> "PlacingPhase" [arrowhead=onormal, color="#5F6368"];
+  "InterventionPhase" -> "PlacingPhase" [arrowhead=onormal, color="#5F6368"];
+  "SimulationPhase" -> "GameJudge" [arrowhead=vee, color="#5F6368"];
+  "NeighborhoodTwoPlayerBoard" -> "TwoPlayerBoard" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "NeighborhoodTwoPlayerBoard" -> "Neighborhood" [arrowhead=vee, color="#5F6368", label="재사용"];
+  "TwoPlayerResident" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "CompositeBoard" -> "Board" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "CompositeBoard" -> "Neighborhood" [arrowhead=vee, color="#5F6368", label="감쌈"];
+  "Board" -> "BoardSnapshot" [arrowhead=vee, color="#5F6368"];
+  "CancerCell" -> "Cell" [arrowhead=onormal, color="#5F6368"];
+  "Board" -> "CellPosition" [arrowhead=vee, color="#5F6368"];
+  "Resident" -> "CancerCell" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "Clock" -> "TickSource" [arrowhead=vee, color="#5F6368"];
+  "UtilTimerTickSource" -> "TickSource" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "Clock" -> "Speed" [arrowhead=vee, color="#5F6368"];
+  "GameController" -> "GameListener" [arrowhead=vee, color="#5F6368", label="알림"];
+  "BoardPanel" -> "GameListener" [arrowhead=onormal, style=dashed, color="#5F6368", label="다시 그리기"];
+  "GameController" -> "Board" [arrowhead=vee, color="#5F6368", label="synchronized"];
+  "BoardFileStore" -> "PatternCodec" [arrowhead=vee, color="#5F6368"];
+  "LegacyLifeCodec" -> "PatternCodec" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "LegacyLifeCodec" -> "PatternData" [arrowhead=vee, color="#5F6368"];
+  "BoardFileStore" -> "BoardSnapshot" [arrowhead=vee, color="#5F6368", label="read·writeSnapshot"];
+  "SwingUserDialogs" -> "UserDialogs" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "GameMenu" -> "UserDialogs" [arrowhead=vee, color="#5F6368"];
+  "SwingUserDialogs" -> "FileDialogs" [arrowhead=vee, color="#5F6368"];
+  "GameResultAnnouncer" -> "GameListener" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "GameResultAnnouncer" -> "UserDialogs" [arrowhead=vee, color="#5F6368"];
+  "SinglePlayerMode" -> "GameMode" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "SinglePlayerMode" -> "GameController" [arrowhead=vee, color="#5F6368", label="CancerGame 있음"];
+  "BoardPanel" -> "PresetPlacement" [arrowhead=vee, color="#5F6368"];
+  "PresetPlacement" -> "GameController" [arrowhead=vee, color="#5F6368", label="applyPreset"];
+  "GameController" -> "PresetCatalog" [arrowhead=vee, color="#5F6368"];
+  "PresetCatalog" -> "PatternPreset" [arrowhead=vee, color="#5F6368"];
+}

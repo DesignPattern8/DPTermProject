@@ -1,0 +1,31 @@
+digraph G {
+  graph [fontname="Noto Sans CJK KR", rankdir=LR, nodesep=0.22, ranksep=0.5, pad=0.15, dpi=220, newrank=true, bgcolor="transparent"];
+  node [fontname="Noto Sans CJK KR", fontsize=11, margin="0.06,0.03"];
+  edge [fontname="Noto Sans CJK KR", fontsize=9, arrowsize=0.7];
+  subgraph cluster_0 {
+    label=<<B>com.holub.life</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "Life" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Life</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«main»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Universe" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Universe</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«JPanel · Singleton · Mediator»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Clock" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Clock</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Singleton»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Cell" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Cell</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«interface»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Resident" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Resident</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Leaf»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Neighborhood" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Neighborhood</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Composite»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Direction" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Direction</B></FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Storable" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Storable / Cell.Memento</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Memento»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+  }
+  subgraph cluster_1 {
+    label=<<B>com.holub.ui · tools</B>>; labeljust=l; fontsize=12; style="rounded,filled"; fillcolor="#F8F9FA"; color="#DADCE0";
+    "MenuSite" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>MenuSite</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Singleton»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+    "Publisher" [label=<<TABLE BORDER="0" CELLPADDING="3"><TR><TD><FONT COLOR="#202124"><B>Publisher</B></FONT><BR/><FONT POINT-SIZE="9" COLOR="#5F6368">«Observer»</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled,solid", fillcolor="#FFFFFF", color="#5F6368", penwidth=1];
+  }
+  "Life" -> "Universe" [arrowhead=vee, color="#5F6368"];
+  "Universe" -> "Neighborhood" [arrowhead=vee, color="#5F6368", label="보드·그리기·클릭"];
+  "Universe" -> "Clock" [arrowhead=vee, color="#5F6368", label="tick 구독"];
+  "Universe" -> "MenuSite" [arrowhead=vee, color="#5F6368", label="Grid 메뉴"];
+  "Clock" -> "MenuSite" [arrowhead=vee, color="#5F6368", label="Go 메뉴"];
+  "Clock" -> "Publisher" [arrowhead=vee, color="#5F6368"];
+  "Resident" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "Neighborhood" -> "Cell" [arrowhead=onormal, style=dashed, color="#5F6368"];
+  "Neighborhood" -> "Direction" [arrowhead=vee, color="#5F6368"];
+  "Universe" -> "Storable" [arrowhead=vee, color="#5F6368", label="Load/Store"];
+}
