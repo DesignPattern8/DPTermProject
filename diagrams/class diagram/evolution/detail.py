@@ -49,7 +49,7 @@ def render_area(stem, title, focus, packages, edges, rankdir="LR"):
     lines = [
         "digraph G {",
         f'  graph [fontname="{FONT}", rankdir={rankdir}, nodesep=0.25, ranksep=0.6, pad=0.25, dpi=200, '
-        f'newrank=true, bgcolor="white"];',
+        f'newrank=true, bgcolor="transparent"];',
         f'  node [fontname="{FONT}", margin="0.08,0.04"];',
         f'  edge [fontname="{FONT}", fontsize=15, arrowsize=0.8];',
     ]

@@ -1,5 +1,5 @@
 digraph G {
-  graph [fontname="Noto Sans CJK KR", rankdir=LR, nodesep=0.25, ranksep=0.6, pad=0.25, dpi=200, newrank=true, bgcolor="white"];
+  graph [fontname="Noto Sans CJK KR", rankdir=LR, nodesep=0.25, ranksep=0.6, pad=0.25, dpi=200, newrank=true, bgcolor="transparent"];
   node [fontname="Noto Sans CJK KR", margin="0.08,0.04"];
   edge [fontname="Noto Sans CJK KR", fontsize=15, arrowsize=0.8];
   subgraph cluster_0 {
